@@ -2,17 +2,19 @@
 import Base from "../layouts/Base.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import { reports, reportUrl, longDate } from "../data/reports";
-
-const latest = reports[0];
 
 const linkedin = "https://www.linkedin.com/in/dhanesh-neela-mana-ab63a01a/";
 const x = "https://x.com/dneelamana";
 const substack = "https://dhaneshneelamana.substack.com";
 const github = "https://github.com/dhaneshnm";
 
-// Reverse chronological. Newest first.
-const work = [
+// Reverse chronological. Newest first. `html` entries are trusted, hand-written markup.
+const work: { years: string; org: string; text?: string; html?: string }[] = [
+  {
+    years: "2026",
+    org: "Solo founder",
+    html: 'I tried a couple of projects. One was an art app with an LLM coach. The coach is gone. The daily painting stays, at <a href="https://dailytondo.com/">dailytondo.com</a> and on <a href="https://apps.apple.com/us/app/tondo-daily-art/id6802067416">iPhone</a>.',
+  },
   {
     years: "2025–26",
     org: "Master Ed",
@@ -84,27 +86,9 @@ const work = [
       <h2>Now</h2>
       <div>
         <p>
-          I am building an app that helps people learn about art and enjoy
-          it. It starts with paintings that museums around the world have
-          released under CC0, so anyone can use them. An LLM is the tutor.
+          I founded Oppikop LLC on December 7, 2026, to build a learning app.
+          More on it soon.
         </p>
-        <p>
-          In 1984, Benjamin Bloom found that students with a one-to-one tutor
-          score two standard deviations higher than students in a class.
-          Schools cannot pay for one tutor for each student. An LLM can be a
-          tutor at a low cost. I want to know if an LLM can teach art.
-        </p>
-      </div>
-    </section>
-
-    <section class="wrap grid row" id="reports">
-      <h2>Reports</h2>
-      <div>
-        <p>
-          <b><a href={reportUrl(latest)}>{latest.title}</a></b>{" "}
-          {latest.summary} {longDate(latest.date)}.
-        </p>
-        <p><a href="/reports/">All reports</a></p>
       </div>
     </section>
 
@@ -116,7 +100,7 @@ const work = [
             <tr>
               <td>{w.years}</td>
               <td>
-                <b>{w.org}</b>. {w.text}
+                <b>{w.org}</b>. {w.html ? <Fragment set:html={w.html} /> : w.text}
               </td>
             </tr>
           ))

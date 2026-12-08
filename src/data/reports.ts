@@ -1,5 +1,5 @@
 // Reports, newest first. Each report is a self-contained page in public/reports/<slug>/index.html.
-// The home page shows the first entry; /reports/ lists all of them.
+// /reports/ lists all of them; the header links there.
 export interface Report {
   slug: string;
   date: string; // ISO date, YYYY-MM-DD
@@ -25,10 +25,3 @@ export const reportUrl = (r: Report) => `/reports/${r.slug}/`;
 
 export const shortDate = (iso: string) =>
   new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
-
-export const longDate = (iso: string) =>
-  new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-US", {
-    month: "long",
-    year: "numeric",
-    timeZone: "UTC",
-  });
